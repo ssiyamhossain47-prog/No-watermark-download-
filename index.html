@@ -2,173 +2,233 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Ad Watch Earn</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-<!-- FIREBASE -->
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
-
-<script>
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBdZ6y7ZZFvfAKiyt0aYNjXn9nqyEC6bK8",
-  authDomain: "ff-winarena-tournament.firebaseapp.com",
-  databaseURL: "https://ff-winarena-tournament-default-rtdb.firebaseio.com",
-  projectId: "ff-winarena-tournament",
-  storageBucket: "ff-winarena-tournament.firebasestorage.app",
-  messagingSenderId: "731055918365",
-  appId: "1:731055918365:web:54c9593afbba52127aa5f4"
-};
-
-firebase.initializeApp(firebaseConfig);
-
-const db = firebase.database();
-const auth = firebase.auth();
-
-</script>
+<title>no watermark Downloader</title>
 
 <style>
 
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
 body{
-  margin:0;
-  font-family:Arial;
-  background:#0f172a;
-  color:white;
+background:#ffffff;
+min-height:100vh;
+color:#111;
 }
 
-nav{
-  background:#111827;
-  padding:14px;
-  text-align:center;
-  font-size:20px;
-  font-weight:bold;
-  box-shadow:0 0 10px #000;
+.app{
+max-width:500px;
+margin:auto;
+padding:20px;
+padding-bottom:100px;
 }
 
-.authBox{
-  width:90%;
-  max-width:350px;
-  margin:70px auto;
-  background:#1e293b;
-  padding:20px;
-  border-radius:16px;
-  text-align:center;
-  box-shadow:0 0 15px rgba(0,0,0,0.4);
+.logo{
+text-align:center;
+font-size:32px;
+font-weight:bold;
+margin-top:20px;
+color:#ff0050;
 }
 
-.authBox input{
-  width:90%;
-  padding:12px;
-  margin:8px;
-  border:none;
-  border-radius:10px;
-  outline:none;
+.sub{
+text-align:center;
+margin-top:5px;
+color:#666;
+font-size:14px;
 }
 
-.topDashboard{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  padding:10px;
-}
-
-.dbox{
-  background:#1e293b;
-  padding:12px;
-  border-radius:14px;
-  text-align:center;
-}
-
-.dbox h4{
-  margin:0;
-  font-size:13px;
-  color:#94a3b8;
-}
-
-.dbox p{
-  margin-top:8px;
-  font-size:17px;
-  font-weight:bold;
-  color:#22c55e;
-}
-
-.iconBox{
-  background:#1e293b;
-  margin:10px;
-  padding:15px;
-  border-radius:16px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-}
-
-.adBox{
-  background:#334155;
-  padding:16px;
-  border-radius:12px;
-  text-align:center;
-  cursor:pointer;
-  transition:0.3s;
-  font-weight:bold;
-}
-
-.adBox:hover{
-  background:#475569;
-  transform:scale(1.03);
-}
-
-button{
-  width:92%;
-  padding:12px;
-  margin:6px;
-  border:none;
-  border-radius:12px;
-  background:#22c55e;
-  color:white;
-  font-weight:bold;
-  font-size:15px;
-  cursor:pointer;
-}
-
-.timer{
-  font-size:40px;
-  font-weight:bold;
-  text-align:center;
-}
-
-.notice{
-  background:#facc15;
-  padding:10px;
-  border-radius:10px;
-  color:black;
-  text-align:center;
-  font-weight:bold;
-}
-
-.supportBtn{
-  background:#3b82f6;
-  text-decoration:none;
-  display:block;
-  text-align:center;
-  padding:12px;
-  border-radius:12px;
-  color:white;
-  font-weight:bold;
-  margin:10px;
+.inputBox{
+display:flex;
+gap:10px;
+margin-top:30px;
 }
 
 input{
-  width:90%;
-  padding:12px;
-  margin:6px;
-  border:none;
-  border-radius:10px;
-  outline:none;
+flex:1;
+padding:16px;
+border-radius:15px;
+border:2px solid #eee;
+outline:none;
+font-size:15px;
+background:white;
+}
+
+button{
+border:none;
+cursor:pointer;
+transition:0.3s;
+}
+
+.pasteBtn{
+padding:16px;
+background:#111;
+color:white;
+border-radius:15px;
+}
+
+.downloadBtn{
+width:100%;
+margin-top:15px;
+padding:17px;
+background:#ff0050;
+color:white;
+font-size:16px;
+font-weight:bold;
+border-radius:15px;
+}
+
+.downloadBtn:hover{
+opacity:0.9;
+}
+
+.loader{
+display:none;
+text-align:center;
+margin-top:20px;
+color:#ff0050;
+font-weight:bold;
+}
+
+.preview{
+display:none;
+margin-top:25px;
+background:#fff;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+video{
+width:100%;
+background:black;
+}
+
+.previewInfo{
+padding:15px;
+}
+
+.previewTitle{
+font-size:18px;
+font-weight:bold;
+}
+
+.bottomNav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:white;
+display:flex;
+justify-content:space-around;
+padding:14px;
+box-shadow:0 -3px 10px rgba(0,0,0,0.1);
+}
+
+.navBtn{
+background:none;
+font-size:15px;
+font-weight:bold;
+color:#111;
+}
+
+.page{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+.historyItem{
+background:white;
+padding:15px;
+border-radius:20px;
+margin-top:15px;
+box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.historyItem video{
+border-radius:12px;
+margin-top:10px;
+}
+
+.empty{
+text-align:center;
+margin-top:50px;
+color:#888;
+}
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background:rgba(0,0,0,0.5);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+padding:20px;
+}
+
+.modalBox{
+background:white;
+width:100%;
+max-width:350px;
+border-radius:25px;
+padding:25px;
+animation:pop 0.3s;
+}
+
+@keyframes pop{
+from{
+transform:scale(0.8);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.modalTitle{
+font-size:22px;
+font-weight:bold;
+margin-bottom:20px;
+text-align:center;
+}
+
+.option{
+padding:15px;
+background:#f5f5f5;
+border-radius:15px;
+margin-top:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.option.activeOption{
+background:#ff0050;
+color:white;
+}
+
+.okBtn{
+width:100%;
+padding:15px;
+margin-top:20px;
+background:#111;
+color:white;
+border-radius:15px;
+font-size:16px;
+font-weight:bold;
 }
 
 </style>
@@ -176,641 +236,396 @@ input{
 
 <body>
 
-<!-- LOGIN -->
+<div class="app">
 
-<div id="authPage" class="authBox">
+<div id="homePage"
+class="page active">
 
-<h2>🔐 Login / Register</h2>
-
-<input id="email" type="email" placeholder="Enter Email">
-
-<input id="pass" type="password" placeholder="Enter Password">
-
-<button onclick="register()">Register</button>
-
-<button onclick="login()">Login</button>
-
+<div class="logo">
+TikTok Downloader
 </div>
 
-<!-- APP -->
-
-<div id="app" style="display:none;">
-
-<nav>💰 Ad Watch Earn</nav>
-
-<script>
-  atOptions = {
-    'key' : '01ebe4dd634e0a1e468dc617cda6572b',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-</script>
-
-<script src="https://www.highperformanceformat.com/01ebe4dd634e0a1e468dc617cda6572b/invoke.js"></script>
-
-<div class="topDashboard">
-
-<div class="dbox">
-<h4>Name</h4>
-<p id="userName">User</p>
+<div class="sub">
+No Watermark Downloader
 </div>
 
-<div class="dbox">
-<h4>Email</h4>
-<p id="userEmail">user@gmail.com</p>
-</div>
+<div class="inputBox">
 
-<div class="dbox">
-<h4>Pending</h4>
-<p id="pendingMoney">0 TK</p>
-</div>
+<input
+type="text"
+id="url"
+placeholder="Paste TikTok Link">
 
-<div class="dbox">
-<h4>Earning</h4>
-<p id="withdrawMoney">0 TK</p>
-</div>
-
-<div class="dbox">
-<h4>Ads</h4>
-<p id="adsWatched">0</p>
-</div>
-
-</div>
-
-<!-- HOME -->
-
-<div id="home">
-
-<div class="iconBox">
-<h2 id="rulesTitle">Rolls</h2>
-
-<p id="rulesText">
-Loading...
-</p>
-
-</div>
-
-<a class="supportBtn"
-href="https://t.me/SIYAM_Admin_11"
-target="_blank">
-📞 Support Admin
-</a>
-
-<div class="iconBox">
-
-<h3>🎯 Start Ads</h3>
-
-<button onclick="showAds()">Go Ads</button>
-
-</div>
-
-<div class="iconBox">
-
-<h3>💰 Withdraw</h3>
-
-<button onclick="openWithdraw()">Withdraw</button>
-
-</div>
-
-<div class="iconBox">
-<script>
-  atOptions = {
-    'key' : '01ebe4dd634e0a1e468dc617cda6572b',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-</script>
-<script src="https://www.highperformanceformat.com/01ebe4dd634e0a1e468dc617cda6572b/invoke.js"></script>
-<button onclick="logout()">Logout</button>
-
-</div>
-
-</div>
-
-<!-- ADS PAGE -->
-
-<div id="ads" style="display:none;">
-
-<div class="iconBox">
-
-<h2>🎥 Watch Ads</h2>
-
-<div class="grid" id="adList"></div>
-<script async="async" data-cfasync="false" src="https://pl29485827.effectivecpmnetwork.com/95ca021bb19a0a0bb4c44f83b27e2460/invoke.js"></script>
-<div id="container-95ca021bb19a0a0bb4c44f83b27e2460"></div>
-<script>
-  atOptions = {
-    'key' : '01ebe4dd634e0a1e468dc617cda6572b',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-</script>
-<script src="https://www.highperformanceformat.com/01ebe4dd634e0a1e468dc617cda6572b/invoke.js"></script>
-<button onclick="goHome()">Back</button>
-
-</div>
-
-</div>
-
-<!-- WATCH -->
-
-<div id="watch" style="display:none;">
-
-<div class="iconBox">
-
-<h2>⏳ Watch Complete</h2>
-
-<div class="notice" id="watchNotice">
-5 Second Complete করতে হবে 
-</div>
-
-<br>
-
-<div class="timer" id="timer">5</div>
-
-<button onclick="openRealAd()">Open Ads</button>
-
-<button onclick="finish()">Finish</button>
-
-<button onclick="goHome()">Back</button>
-<script>
-  atOptions = {
-    'key' : '01ebe4dd634e0a1e468dc617cda6572b',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-</script>
-<script src="https://www.highperformanceformat.com/01ebe4dd634e0a1e468dc617cda6572b/invoke.js"></script>
-</div>
-
-</div>
-
-<!-- WITHDRAW -->
-
-<div id="withdraw" style="display:none;">
-
-<div class="iconBox">
-
-<h2>💸 Withdraw</h2>
-
-<input id="wname" placeholder="Your Name">
-
-<input id="wamount" type="number" placeholder="Amount">
-
-<input id="wmethod" placeholder="Bkash / Nagad">
-
-<input id="wnumber" placeholder="Account Number">
-
-<button onclick="submitWithdraw()">
-Submit Withdraw
+<button
+class="pasteBtn"
+onclick="pasteLink()">
+Paste
 </button>
-<script async="async" data-cfasync="false" src="https://pl29485827.effectivecpmnetwork.com/95ca021bb19a0a0bb4c44f83b27e2460/invoke.js"></script>
-<div id="container-95ca021bb19a0a0bb4c44f83b27e2460"></div>
+
+</div>
+
+<button
+class="downloadBtn"
+onclick="fetchVideo()">
+Download Now
+</button>
+
+<div
+class="loader"
+id="loader">
+Loading Video...
+</div>
+
+<div
+class="preview"
+id="preview">
+
+<video
+id="video"
+controls
+autoplay>
+</video>
+
+<div class="previewInfo">
+
+<div class="previewTitle">
+TikTok Video Ready
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="historyPage"
+class="page">
+
+<div class="logo">
+Downloads
+</div>
+
+<div id="historyList">
+
+<div class="empty">
+No Downloads Yet
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="bottomNav">
+
+<button
+class="navBtn"
+onclick="showPage('homePage')">
+Home
+</button>
+<button
+class="navBtn"
+onclick="showPage('historyPage')">
+Downloads
+</button>
+
+</div>
+
+<!-- DOWNLOAD OPTION POPUP -->
+
+<div class="modal"
+id="modal">
+
+<div class="modalBox">
+
+<div class="modalTitle">
+Choose Download Type
+</div>
+
+<div
+class="option activeOption"
+onclick="selectOption(this,'hd')">
+HD Video
+</div>
+
+<div
+class="option"
+onclick="selectOption(this,'sd')">
+SD Video
+</div>
+
+<div
+class="option"
+onclick="selectOption(this,'mp3')">
+Music MP3
+</div>
+
+<div
+class="option"
+onclick="selectOption(this,'photo')">
+Photo
+</div>
+
+<button
+class="okBtn"
+onclick="startDownload()">
+OK Download
+</button>
+
+</div>
+
+</div>
+
 <script>
-  atOptions = {
-    'key' : '01ebe4dd634e0a1e468dc617cda6572b',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-</script>
-<script src="https://www.highperformanceformat.com/01ebe4dd634e0a1e468dc617cda6572b/invoke.js"></script>
-<button onclick="goHome()">Back</button>
 
-</div>
+let currentVideo = "";
+let currentMusic = "";
+let selectedType = "hd";
 
-</div>
+let downloads =
+JSON.parse(
+localStorage.getItem("downloads")
+) || [];
 
-</div>
+function saveHistory(url){
 
-<script>
+downloads.unshift(url);
 
-/* DATA */
-
-let time = 5;
-let timerRun = null;
-let rewarded = false;
-
-let pending = 0;
-let withdrawBalance = 0;
-let adsWatched = 0;
-
-let currentAdLink = "";
-let currentReward = 0;
-let currentTime = 5;
-
-/* LOAD USER DATA */
-
-function loadData(){
-
-document.getElementById("pendingMoney").innerText =
-pending + " TK";
-
-document.getElementById("withdrawMoney").innerText =
-withdrawBalance + " TK";
-
-document.getElementById("adsWatched").innerText =
-adsWatched;
-
-}
-
-/* REGISTER */
-
-function register(){
-
-let email =
-document.getElementById("email").value;
-
-let pass =
-document.getElementById("pass").value;
-
-auth.createUserWithEmailAndPassword(email,pass)
-
-.then((user)=>{
-
-db.ref("users/"+user.user.uid).set({
-
-email:email,
-pending:0,
-withdrawBalance:0,
-adsWatched:0
-
-});
-
-user.user.sendEmailVerification();
-
-alert("Registration Success");
-
-})
-
-.catch((error)=>{
-
-alert(error.message);
-
-});
-
-}
-
-/* LOGIN */
-
-function login(){
-
-let email =
-document.getElementById("email").value;
-
-let pass =
-document.getElementById("pass").value;
-
-auth.signInWithEmailAndPassword(email,pass)
-
-.catch((error)=>{
-
-alert(error.message);
-
-});
-
-}
-
-/* LOGOUT */
-
-function logout(){
-
-auth.signOut();
-
-}
-
-/* AUTH */
-
-auth.onAuthStateChanged((user)=>{
-
-if(user){
-
-document.getElementById("authPage").style.display =
-"none";
-
-document.getElementById("app").style.display =
-"block";
-
-document.getElementById("userEmail").innerText =
-user.email;
-
-document.getElementById("userName").innerText =
-user.email.split("@")[0];
-
-db.ref("users/"+user.uid).on("value",(snap)=>{
-
-let data = snap.val();
-
-if(data){
-
-pending = data.pending || 0;
-
-withdrawBalance =
-data.withdrawBalance || 0;
-
-adsWatched =
-data.adsWatched || 0;
-
-loadData();
-
-}
-
-});
-
-}else{
-
-document.getElementById("authPage").style.display =
-"block";
-
-document.getElementById("app").style.display =
-"none";
-
-}
-
-});
-
-/* HOME */
-
-function goHome(){
-
-document.getElementById("home").style.display =
-"block";
-
-document.getElementById("ads").style.display =
-"none";
-
-document.getElementById("watch").style.display =
-"none";
-
-document.getElementById("withdraw").style.display =
-"none";
-
-clearInterval(timerRun);
-
-}
-
-/* SHOW ADS */
-
-function showAds(){
-
-document.getElementById("home").style.display =
-"none";
-
-document.getElementById("ads").style.display =
-"block";
-
-let box =
-document.getElementById("adList");
-
-box.innerHTML = "";
-
-/* FIREBASE ADS */
-
-db.ref("ads").once("value").then((snap)=>{
-
-let data = snap.val();
-
-if(data){
-
-for(let id in data){
-
-let ad = data[id];
-
-let d = document.createElement("div");
-
-d.className = "adBox";
-
-d.innerHTML = `
-🎥 ${ad.title}<br><br>
-💰 Earn ${ad.reward} TK<br>
-⏰ ${ad.time} Sec
-`;
-
-d.onclick = function(){
-
-openWatch(
-ad.link,
-ad.reward,
-ad.time
+localStorage.setItem(
+"downloads",
+JSON.stringify(downloads)
 );
 
-};
-
-box.appendChild(d);
+loadHistory();
 
 }
 
-}else{
+function loadHistory(){
 
-box.innerHTML = `
-<div class="notice">
-No Ads Available
+let list =
+document.getElementById("historyList");
+
+if(downloads.length === 0){
+
+list.innerHTML = `
+<div class="empty">
+No Downloads Yet
 </div>
 `;
 
+return;
 }
+
+list.innerHTML = "";
+
+downloads.forEach(item=>{
+
+list.innerHTML += `
+
+<div class="historyItem">
+
+<div>
+Downloaded Video
+</div>
+
+<video
+src="${item}"
+controls>
+</video>
+
+</div>
+
+`;
 
 });
 
 }
 
-/* OPEN WATCH */
+loadHistory();
 
-function openWatch(link,reward,seconds){
+async function pasteLink(){
 
-currentAdLink = link;
+try{
 
-currentReward = reward;
+const text =
+await navigator.clipboard.readText();
 
-currentTime = seconds;
+document.getElementById("url")
+.value = text;
 
-document.getElementById("ads").style.display =
-"none";
+}
+catch{
 
-document.getElementById("watch").style.display =
-"block";
-
-document.getElementById("watchNotice").innerText =
-seconds + " Second Complete করতে হবে";
-
-time = currentTime;
-
-rewarded = false;
-
-document.getElementById("timer").innerText =
-time;
-
-clearInterval(timerRun);
-
-timerRun = setInterval(()=>{
-
-time--;
-
-document.getElementById("timer").innerText =
-time;
-
-if(time <= 0){
-
-rewarded = true;
-
-clearInterval(timerRun);
+alert("Paste Failed");
 
 }
 
-},1000);
+}
+
+async function fetchVideo(){
+
+let url =
+document.getElementById("url")
+.value.trim();
+
+if(url === ""){
+
+alert("Paste TikTok URL");
+
+return;
 
 }
 
-/* OPEN REAL AD */
+document.getElementById("loader")
+.style.display = "block";
 
-function openRealAd(){
+try{
 
-window.open(
-currentAdLink,
-"_blank"
+let api =
+`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}`;
+
+let response =
+await fetch(api);
+
+let data =
+await response.json();
+
+console.log(data);
+
+currentVideo =
+data.data.play;
+
+currentMusic =
+data.data.music;
+
+document.getElementById("video")
+.src = currentVideo;
+
+document.getElementById("preview")
+.style.display = "block";
+
+document.getElementById("modal")
+.style.display = "flex";
+
+}
+catch(e){
+
+console.log(e);
+
+alert("Video Fetch Failed");
+
+}
+finally{
+
+document.getElementById("loader")
+.style.display = "none";
+
+}
+
+}
+
+function selectOption(el,type){
+
+document
+.querySelectorAll(".option")
+.forEach(btn=>{
+
+btn.classList.remove(
+"activeOption"
+);
+
+});
+
+el.classList.add(
+"activeOption"
+);
+
+selectedType = type;
+
+}
+
+function startDownload(){
+
+document.getElementById("modal")
+.style.display = "none";
+
+if(selectedType === "hd"){
+
+downloadFile(
+currentVideo,
+"tiktok-hd.mp4"
 );
 
 }
 
-/* FINISH */
+else if(selectedType === "sd"){
 
-function finish(){
-
-if(!rewarded){
-
-alert(currentTime + " Second Complete করো");
-
-return;
-
-}
-
-pending += currentReward;
-
-adsWatched++;
-
-db.ref("users/"+auth.currentUser.uid).update({
-
-pending:pending,
-adsWatched:adsWatched
-
-});
-
-alert(currentReward + " TK Pending Added");
-
-goHome();
-
-}
-
-/* OPEN WITHDRAW */
-
-function openWithdraw(){
-
-document.getElementById("home").style.display =
-"none";
-
-document.getElementById("withdraw").style.display =
-"block";
-
-}
-
-/* SUBMIT WITHDRAW */
-
-function submitWithdraw(){
-
-let name =
-document.getElementById("wname").value;
-
-let amount =
-parseInt(
-document.getElementById("wamount").value
+downloadFile(
+currentVideo,
+"tiktok-sd.mp4"
 );
 
-let method =
-document.getElementById("wmethod").value;
+}
 
-let number =
-document.getElementById("wnumber").value;
+else if(selectedType === "mp3"){
 
-if(!name || !amount || !method || !number){
+downloadFile(
+currentMusic,
+"music.mp3"
+);
 
-alert("সব তথ্য পূরণ করো");
+}
+
+else if(selectedType === "photo"){
+
+alert(
+"Photo Download Only Works On Photo Posts"
+);
 
 return;
 
 }
 
-if(amount < 100){
-
-alert("100 টাকার নিচে Withdraw হবে না");
-
-return;
+saveHistory(currentVideo);
 
 }
 
-if(amount > withdrawBalance){
+function downloadFile(url,name){
 
-alert("তোমার কাছে এত টাকা নাই");
+let a =
+document.createElement("a");
 
-return;
+a.href = url;
+
+a.download = name;
+
+document.body.appendChild(a);
+
+a.click();
+
+document.body.removeChild(a);
 
 }
 
-withdrawBalance -= amount;
+function showPage(page){
 
-db.ref("users/"+auth.currentUser.uid).update({
+document
+.querySelectorAll(".page")
+.forEach(p=>{
 
-withdrawBalance:withdrawBalance
+p.classList.remove("active");
 
 });
 
-db.ref("withdrawRequests").push({
-
-name:name,
-amount:amount,
-method:method,
-number:number,
-email:auth.currentUser.email,
-uid:auth.currentUser.uid,
-time:new Date().toString()
-
-});
-
-alert("Withdraw Request Sent");
-
-goHome();
+document
+.getElementById(page)
+.classList.add("active");
 
 }
 
 </script>
-<script>
-
-/* LIVE RULES */
-
-db.ref("settings/rules").on("value",(snap)=>{
-
-let data = snap.val();
-
-if(data){
-
-document.getElementById("rulesTitle").innerText =
-data.title || "Rolls";
-
-document.getElementById("rulesText").innerText =
-data.text || "";
-
-}
-
-});
-
-</script>
+<script src="https://pl29615006.effectivecpmnetwork.com/fa/be/08/fabe085bd919a9617203d2d050404365.js"></script>
+<script src="https://pl29615005.effectivecpmnetwork.com/ea/71/ac/ea71ac10ed956677c4faf2193b1bd101.js"></script>
 </body>
 </html>
